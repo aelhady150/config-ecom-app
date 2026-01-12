@@ -1,13 +1,16 @@
 package prep.ent.billing_service.entities;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 import prep.ent.billing_service.modele.Customer;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-@Entity
+@Entity @AllArgsConstructor @NoArgsConstructor @Builder
 public class Bill {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,21 +19,22 @@ public class Bill {
     private long customerId;
     @OneToMany(mappedBy = "bill")
     private List<ProductItem> productItems = new ArrayList<>();
-    @Transient private Customer customer;
+    @Transient
+    private Customer customer;
 
-    public Bill(){
+   /* public Bill(){
         this.id=null;
         this.billingDate=null;
         this.customerId=0;
         this.productItems=null;
-    }
+    }*/
 
-    public Bill(Long id, Date billingDate, long customerId, List<ProductItem> productItems) {
+   /* public Bill(Long id, Date billingDate, long customerId, List<ProductItem> productItems) {
         this.id = id;
         this.billingDate = billingDate;
         this.customerId = customerId;
         this.productItems = productItems;
-    }
+    }*/
 
     public Long getId() {
         return id;
@@ -62,5 +66,13 @@ public class Bill {
 
     public void setProductItems(List<ProductItem> productItems) {
         this.productItems = productItems;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 }

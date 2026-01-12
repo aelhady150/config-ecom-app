@@ -1,14 +1,18 @@
 package prep.ent.billing_service.feign;
 
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.hateoas.PagedModel;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import prep.ent.billing_service.modele.Customer;
 
-@FeignClient(name="customer_service")
+@FeignClient(name="customer-service")
 public interface CustomerRestClient {
 
     @GetMapping("/customers/{id}")
     Customer getCustomerById(@PathVariable Long id);
+
+    @GetMapping("/customers")
+    PagedModel<Customer> getAllCustomers();
 
 }

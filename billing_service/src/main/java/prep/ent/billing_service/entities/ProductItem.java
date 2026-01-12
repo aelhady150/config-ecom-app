@@ -1,21 +1,27 @@
 package prep.ent.billing_service.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 import prep.ent.billing_service.modele.Product;
 
-@Entity
+@Entity @NoArgsConstructor @AllArgsConstructor @Builder
 public class ProductItem {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String productId;
-    @OneToMany
+    @ManyToOne
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private Bill bill;
     private int quantity;
     private double unitPrice;
-    @Transient private Product product;
+    @Transient
+    private Product product;
 
-    public ProductItem() {
+    /*public ProductItem() {
     }
 
     public ProductItem(Long id, String productId, Bill bill, int quantity, double unitPrice) {
@@ -24,7 +30,7 @@ public class ProductItem {
         this.bill = bill;
         this.quantity = quantity;
         this.unitPrice = unitPrice;
-    }
+    }*/
 
     public Long getId() {
         return id;
@@ -64,5 +70,13 @@ public class ProductItem {
 
     public void setUnitPrice(double unitPrice) {
         this.unitPrice = unitPrice;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
     }
 }
