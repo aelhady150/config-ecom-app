@@ -7,7 +7,7 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import prep.ent.customer_service.entities.Customer;
 
 @Configuration
-public class ConfigRestRepository implements RepositoryRestConfigurer {
+public class RestRepositoryConfig implements RepositoryRestConfigurer {
     @Override
     public void configureRepositoryRestConfiguration(RepositoryRestConfiguration config, CorsRegistry cors) {
         config.exposeIdsFor(Customer.class);

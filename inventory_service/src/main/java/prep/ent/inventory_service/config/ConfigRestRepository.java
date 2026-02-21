@@ -11,5 +11,6 @@ public class ConfigRestRepository implements RepositoryRestConfigurer {
     @Override
     public void configureRepositoryRestConfiguration(RepositoryRestConfiguration config, CorsRegistry cors) {
         config.exposeIdsFor(Product.class);
+        System.out.println("hsfbhv");
     }
 }
